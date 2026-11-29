@@ -682,16 +682,16 @@ include __TYPECHO_ROOT_DIR__ . '/admin/header.php';
                         <path d="M10 13a5 5 0 0 0 7.54.54l3 -3a5 5 0 0 0 -7.07 -7.07l-1.72 1.71"/>
                         <path d="M14 11a5 5 0 0 0 -7.54 -.54l-3 3a5 5 0 0 0 7.07 7.07l1.71 -1.71"/>
                     </svg>
-                    <div>
+                    <div class="ilg-remote-copy">
                         <strong>从链接添加照片</strong>
-                        <small>支持 http(s) 图片直链，一行一个可批量添加。图片由外部服务器提供，不会转存到本站；链接需以图片格式结尾且允许外链引用。</small>
+                        <small>粘贴 http(s) 图片直链，一行一个，一次最多 20 个；图片由外部服务器提供，不占本站空间</small>
                     </div>
                 </div>
-                <textarea id="ilgRemoteUrls" rows="2" spellcheck="false"
+                <textarea id="ilgRemoteUrls" rows="3" spellcheck="false"
                           placeholder="https://cdn.example.com/photo.png"></textarea>
                 <div class="ilg-remote-actions">
                     <button type="button" class="btn primary" id="ilgRemoteAdd">添加到相册</button>
-                    <span class="ilg-remote-hint" id="ilgRemoteHint" role="status"></span>
+                    <span class="ilg-remote-hint" id="ilgRemoteHint" role="status">支持批量添加，单条链接不超过 255 字符</span>
                 </div>
             </div>
 

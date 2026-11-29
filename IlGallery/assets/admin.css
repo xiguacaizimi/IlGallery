@@ -659,6 +659,7 @@ h2.ilg-page-title a.btn.primary:hover {
 .ilg-remote-head {
     display: flex;
     align-items: flex-start;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 10px;
 }
@@ -669,22 +670,33 @@ h2.ilg-page-title a.btn.primary:hover {
     color: #467B96;
 }
 
+/* 文字块吃掉剩余宽度，窄屏时也能随图标一起换行 */
+.ilg-remote-copy {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
 .ilg-remote-head strong {
     display: block;
     margin-bottom: 3px;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 .ilg-remote-head small {
     display: block;
+    max-width: 100%;
     color: var(--bs-secondary-color, #6c757d);
     font-size: 12px;
     line-height: 1.6;
 }
 
+/* 后台/主题可能对 textarea 设了固定宽度，这里用 !important 兜住 */
 .ilg-remote textarea {
-    display: block;
-    width: 100%;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 72px;
     padding: 8px 10px;
     border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: 4px;
@@ -694,7 +706,7 @@ h2.ilg-page-title a.btn.primary:hover {
     font-size: 13px;
     line-height: 1.6;
     resize: vertical;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
 }
 
 .ilg-remote textarea:focus {
